@@ -4,6 +4,8 @@
 사용자는 회사가 허용한 `git clone` / `git pull`로 받아 실행하는 방식을 Claude 스킬로 정리했습니다.
 아래 네 프로젝트에서 반복해서 쓴 방식을 그대로 옮겼습니다.
 
+**설치와 사용법은 [사용자 매뉴얼](docs/MANUAL.md)을 보세요.**
+
 | 프로젝트 | 무엇 | 이 스킬에 들어간 것 |
 |---|---|---|
 | [subtask_labeling_gui](https://github.com/Seungtae451/subtask_labeling_gui) | LeRobot 영상 서브태스크 라벨링 + 로컬 VLM 초안 | 127.0.0.1 표준 라이브러리 서버, Host 검사, 완전 오프라인, 원본 백업·원자적 저장, DESIGN.md |
