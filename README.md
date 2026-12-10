@@ -89,6 +89,14 @@ LeRobot 데이터셋 품질 검사 GUI를 만들어 줘. 에피소드별 길이�
 
 ## 빠른 시작
 
+**가장 쉬운 방법: Claude에게 맡기기.** Claude Code에 아래 한 줄을 붙여 넣으면, Claude가 [AGENTS.md](AGENTS.md)를 읽고 환경(내 PC / 클라우드 / Windows)을 판단해 설치와 확인까지 스스로 합니다.
+
+```
+https://github.com/Seungtae451/bypass_samsung/blob/main/AGENTS.md 읽고 그대로 따라서 bypass_samsung 스킬 설치해 줘
+```
+
+직접 설치하려면:
+
 **Claude Code (내 PC/서버)**
 
 ```bash

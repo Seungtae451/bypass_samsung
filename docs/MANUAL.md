@@ -34,7 +34,15 @@ Claude가 GitHub 리포에 구현하고 PR을 열면, 사용자는 회사에서 
 
 ## 2. 설치
 
-어디서 Claude를 쓰는지에 따라 넣는 곳이 다릅니다.
+> **Claude에게 맡기기 (권장)**: Claude Code에 아래 한 줄을 붙여 넣으세요. Claude가 [AGENTS.md](../AGENTS.md)를 읽고 아래 2.1~2.3 중 맞는 방법을 골라 설치하고 확인한 뒤 결과를 알려 줍니다.
+>
+> ```
+> https://github.com/Seungtae451/bypass_samsung/blob/main/AGENTS.md 읽고 그대로 따라서 bypass_samsung 스킬 설치해 줘
+> ```
+>
+> 만들 도구까지 같이 적으면 설치 후 바로 작업을 시작합니다: `... 설치하고, 회사 GPU 서버에서 쓸 ○○ GUI 만들어 줘`
+
+직접 설치할 때는 어디서 Claude를 쓰는지에 따라 넣는 곳이 다릅니다.
 
 | 어디서 쓰나 | 넣는 곳 | 아래 절 |
 |---|---|---|
