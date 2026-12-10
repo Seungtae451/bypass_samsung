@@ -1,5 +1,13 @@
 # bypass_samsung
 
+> [!TIP]
+> **🤖 AI가 알아서 설치합니다 — [AGENTS.md](AGENTS.md) 지원**
+> Claude Code에 아래 한 줄만 붙여 넣으세요. AI가 [AGENTS.md](AGENTS.md)를 읽고 환경(내 PC / 클라우드 / Windows)을 판단해 설치·확인까지 스스로 합니다.
+>
+> ```
+> https://github.com/Seungtae451/bypass_samsung/blob/main/AGENTS.md 읽고 그대로 따라서 bypass_samsung 스킬 설치해 줘
+> ```
+
 **인터넷이 막힌 서버에서 돌아갈 도구를 Claude가 GitHub로 만들어서 넘겨 주는 Claude 스킬입니다.**
 
 > "회사 GPU 서버에서 쓸 GUI 만들어 줘. 서버는 인터넷이 막혀 있고 GitHub에서 clone만 돼."
