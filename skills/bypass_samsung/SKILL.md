@@ -1,9 +1,9 @@
 ---
-name: github-handoff-workflow
+name: bypass_samsung
 description: 회사 GPU 서버처럼 Claude가 직접 들어갈 수 없는 제한된 Linux 환경에서 쓸 도구(주로 로컬 브라우저 GUI)를, Claude가 GitHub 리포에 구현하고 사용자가 git clone/pull로 받아 실행하게 할 때 사용. 오프라인 설치(휠 동봉, SHA256), 사내 PyPI 미러·인증서 대응, 127.0.0.1 GUI, 자체 테스트, 한국어 매뉴얼, 로그 기반 수정 루프를 포함.
 ---
 
-# GitHub 핸드오프 개발 워크플로우
+# bypass_samsung: GitHub 핸드오프 개발 워크플로우
 
 사용자가 회사에서 쓰는 도구를 만들 때 반복해서 쓴 방식을 정리한 스킬입니다. 근거가 된 프로젝트:
 `subtask_labeling_gui`, `Supermimic_GUI`, `Image_Augmentation_GUI`, `Real_to_sim`.

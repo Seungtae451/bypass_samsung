@@ -1,4 +1,4 @@
-# github-handoff-workflow 스킬 사용자 매뉴얼
+# bypass_samsung 스킬 사용자 매뉴얼
 
 회사 GPU 서버처럼 Claude가 직접 들어갈 수 없는 Linux 환경에서 쓸 도구를 만들 때, Claude가 항상 같은 방식으로 일하게 해 주는 스킬입니다.
 Claude가 GitHub 리포에 구현하고 PR을 열면, 사용자는 회사에서 허용된 `git clone` / `git pull`로 받아 `bash scripts/setup.sh`, `bash scripts/run_gui.sh`로 실행합니다.
@@ -23,8 +23,8 @@ Claude가 GitHub 리포에 구현하고 PR을 열면, 사용자는 회사에서 
 
 | 항목 | 내용 |
 |---|---|
-| 스킬 이름 | `github-handoff-workflow` (`/github-handoff-workflow`로 직접 부를 수 있음) |
-| 위치 | 이 리포의 `skills/github-handoff-workflow/` |
+| 스킬 이름 | `bypass_samsung` (`/bypass_samsung`로 직접 부를 수 있음) |
+| 위치 | 이 리포의 `skills/bypass_samsung/` |
 | 언제 쓰이나 | "회사 서버에서 쓸 ○○ GUI를 만들어 줘" 같이 제한된 Linux 머신용 도구를 만들 때. Claude가 내용을 보고 알아서 고르거나, 직접 부르면 됨 |
 | Claude가 하는 일 | DESIGN.md → 구현 → 오프라인 설치 스크립트 → selftest·브라우저 점검 → 한국어 매뉴얼 → PR → 회사 머신에서 칠 명령 안내 |
 | 사용자가 하는 일 | PR 머지 → 회사 머신에서 `git clone`/`git pull` + `bash scripts/setup.sh` → 실패하면 로그 붙여 주기 |
@@ -51,14 +51,14 @@ Claude가 GitHub 리포에 구현하고 PR을 열면, 사용자는 회사에서 
 ```bash
 git clone https://github.com/Seungtae451/bypass_samsung.git ~/bypass_samsung
 mkdir -p ~/.claude/skills
-ln -sfn ~/bypass_samsung/skills/github-handoff-workflow ~/.claude/skills/github-handoff-workflow
+ln -sfn ~/bypass_samsung/skills/bypass_samsung ~/.claude/skills/bypass_samsung
 ```
 
 링크 대신 복사하려면:
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r ~/bypass_samsung/skills/github-handoff-workflow ~/.claude/skills/
+cp -r ~/bypass_samsung/skills/bypass_samsung ~/.claude/skills/
 ```
 
 Windows (PowerShell):
@@ -66,7 +66,7 @@ Windows (PowerShell):
 ```powershell
 git clone https://github.com/Seungtae451/bypass_samsung.git $HOME\bypass_samsung
 New-Item -ItemType Directory -Force $HOME\.claude\skills | Out-Null
-Copy-Item -Recurse -Force $HOME\bypass_samsung\skills\github-handoff-workflow $HOME\.claude\skills\
+Copy-Item -Recurse -Force $HOME\bypass_samsung\skills\bypass_samsung $HOME\.claude\skills\
 ```
 
 이미 켜져 있는 Claude Code 세션은 새로 시작해야 스킬이 보일 수 있습니다.
@@ -78,9 +78,9 @@ Copy-Item -Recurse -Force $HOME\bypass_samsung\skills\github-handoff-workflow $H
 ```bash
 git clone https://github.com/Seungtae451/bypass_samsung.git /tmp/bypass_samsung
 mkdir -p .claude/skills
-cp -r /tmp/bypass_samsung/skills/github-handoff-workflow .claude/skills/
-git add .claude/skills/github-handoff-workflow
-git commit -m "Add github-handoff-workflow skill"
+cp -r /tmp/bypass_samsung/skills/bypass_samsung .claude/skills/
+git add .claude/skills/bypass_samsung
+git commit -m "Add bypass_samsung skill"
 git push
 ```
 
@@ -90,20 +90,20 @@ git push
 
 ```bash
 cd ~/bypass_samsung/skills
-zip -r github-handoff-workflow.zip github-handoff-workflow
+zip -r bypass_samsung.zip bypass_samsung
 ```
 
-claude.ai 설정의 Skills 메뉴에서 `github-handoff-workflow.zip`을 올리고 켭니다.
+claude.ai 설정의 Skills 메뉴에서 `bypass_samsung.zip`을 올리고 켭니다.
 
 ---
 
 ## 3. 설치 확인
 
 ```bash
-ls ~/.claude/skills/github-handoff-workflow/SKILL.md     # 2.1의 경우
+ls ~/.claude/skills/bypass_samsung/SKILL.md     # 2.1의 경우
 ```
 
-Claude Code에서 `/` 를 치면 나오는 목록에 `github-handoff-workflow`가 보이면 됩니다. 또는 Claude에게 "github-handoff-workflow 스킬 내용 요약해 줘"라고 물어보세요.
+Claude Code에서 `/` 를 치면 나오는 목록에 `bypass_samsung`가 보이면 됩니다. 또는 Claude에게 "bypass_samsung 스킬 내용 요약해 줘"라고 물어보세요.
 
 ---
 
@@ -114,12 +114,12 @@ Claude Code에서 `/` 를 치면 나오는 목록에 `github-handoff-workflow`�
 예시 요청:
 
 ```
-/github-handoff-workflow
+/bypass_samsung
 회사 GPU 서버(Ubuntu 22.04, RTX 4090, 인터넷 막힘, GitHub clone/pull만 됨)에서 쓸
 LeRobot 데이터셋 품질 검사 GUI를 Seungtae451/<새 리포>에 만들어 줘.
 ```
 
-`/github-handoff-workflow`를 빼도 "회사 서버", "인터넷 막힘", "GitHub로 받아서" 같은 말이 있으면 Claude가 스킬을 고릅니다.
+`/bypass_samsung`를 빼도 "회사 서버", "인터넷 막힘", "GitHub로 받아서" 같은 말이 있으면 Claude가 스킬을 고릅니다.
 
 요청에 넣으면 좋은 것:
 - 회사 머신 사양: OS 버전, GPU와 드라이버 버전(`nvidia-smi`), Python 버전
@@ -183,7 +183,7 @@ ssh -N -L <port>:127.0.0.1:<port> <user>@<server>
 3. Claude가 원인을 찾아 setup.sh나 코드가 **자동으로** 처리하게 고친 PR을 엽니다. 머지 후 `git pull && bash scripts/setup.sh`.
 
 로그를 붙일 때 사내 호스트 이름, 사용자 이름, 토큰이 보이면 지우고 붙여 주세요.
-자주 나온 오류와 처리는 [troubleshooting.md](../skills/github-handoff-workflow/references/troubleshooting.md)에 있습니다.
+자주 나온 오류와 처리는 [troubleshooting.md](../skills/bypass_samsung/references/troubleshooting.md)에 있습니다.
 
 ---
 
@@ -192,7 +192,7 @@ ssh -N -L <port>:127.0.0.1:<port> <user>@<server>
 Claude 없이 새 프로젝트 뼈대를 만들 때:
 
 ```bash
-S=~/bypass_samsung/skills/github-handoff-workflow
+S=~/bypass_samsung/skills/bypass_samsung
 mkdir -p MyTool/app_pkg MyTool/scripts && cd MyTool
 cp $S/templates/app/* app_pkg/
 cp $S/templates/scripts/* scripts/
@@ -218,14 +218,14 @@ cd ~/bypass_samsung && git pull
 
 2.1에서 링크로 설치했다면 이것으로 끝입니다. 복사로 설치했다면 `cp -r` 명령을 다시 실행하고, 2.2는 리포에 다시 복사해 커밋, 2.3은 zip을 다시 올립니다.
 
-스킬 내용을 바꾸고 싶으면 Claude에게 "github-handoff-workflow 스킬에 ○○ 규칙 추가해 줘"라고 하면 이 리포에 PR을 엽니다.
+스킬 내용을 바꾸고 싶으면 Claude에게 "bypass_samsung 스킬에 ○○ 규칙 추가해 줘"라고 하면 이 리포에 PR을 엽니다.
 
 ---
 
 ## 9. 자주 묻는 질문
 
 **스킬이 안 쓰이는 것 같아요.**
-요청 맨 앞에 `/github-handoff-workflow`를 붙이세요. 그래도 안 되면 3절로 설치 위치를 확인하고 Claude Code를 다시 시작하세요.
+요청 맨 앞에 `/bypass_samsung`를 붙이세요. 그래도 안 되면 3절로 설치 위치를 확인하고 Claude Code를 다시 시작하세요.
 클라우드 세션이면 `~/.claude/skills/`가 아니라 2.2나 2.3으로 넣어야 합니다.
 
 **회사 머신에서 Claude를 직접 돌려야 하나요?**
