@@ -1,0 +1,7 @@
+.venv/
+.tools/
+__pycache__/
+*.pyc
+runs/
+# wheels joined from .partNN by setup.sh (only the parts are committed)
+wheels/**/*.whl.tmp
